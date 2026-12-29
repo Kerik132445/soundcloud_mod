@@ -1,0 +1,186 @@
+.towers {
+  --gap: clamp(2px, 0.4cqw, 5px);
+  --height: clamp(150px, 24cqw, 250px);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  /* The highest tower holds a whole number of square covers. */
+  --wide: calc(var(--height) / var(--floors));
+  height: var(--height);
+  margin-top: 6px;
+}
+/* The height of the line and of the towers, while the server counts. */
+.towers-wait {
+  height: calc(clamp(150px, 24cqw, 250px) + 40px);
+}
+.tower {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  align-items: center;
+  /* The whole height answers to the pointer, not only the covers. */
+  height: 100%;
+  min-width: 0;
+}
+.tower::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--wide);
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+/* Only a day without music shows the ground. */
+.tower:has(> .tower-body)::before {
+  content: none;
+}
+.towers[data-named] {
+  margin-bottom: 26px;
+}
+.tower-name {
+  position: absolute;
+  top: 100%;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 400;
+}
+/* The covers stand on the ground and the top one is cut where the time ends. */
+.tower-body {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  max-width: var(--wide);
+  /* A day with little music still shows its cover, not a slit of it. */
+  min-height: min(22px, var(--wide));
+  overflow: hidden;
+  border-radius: clamp(4px, 0.9cqw, 9px);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--cover-deep) 55%, var(--cover-light)),
+    color-mix(in srgb, var(--cover-light) 70%, #fff)
+  );
+  animation: tower-rise 0.75s var(--ease-out-soft) var(--late) backwards;
+  transition:
+    filter 0.25s ease-out,
+    translate 0.5s var(--spring-soft);
+}
+.tower-body > img {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@keyframes tower-rise {
+  from {
+    clip-path: inset(100% 0 0 0 round 9px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 9px);
+  }
+}
+.towers[data-pointed] .tower:not([data-picked]) > .tower-body {
+  filter: brightness(0.42) saturate(0.7);
+}
+.tower[data-picked] > .tower-body {
+  translate: 0 -5px;
+}
+
+.leaders {
+  display: grid;
+  gap: 32px 48px;
+  padding: 8px 0 12px;
+}
+.podium {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.45fr 1.15fr 0.9fr;
+  gap: 20px;
+  max-width: 560px;
+}
+@container (min-width: 820px) {
+  .leaders {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The week by hours. The cells touch each other, so the pointer never falls between two of them. */
+.week-card {
+  max-width: 980px;
+}
+.week-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px repeat(24, minmax(0, 1fr));
+}
+.week-day,
+.week-tick {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.week-tick {
+  grid-column: span 6;
+  padding-top: 8px;
+}
+.week-hour {
+  display: grid;
+  height: 28px;
+  place-items: center;
+}
+.week-hour > i {
+  width: 20px;
+  max-width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 0.2s ease-out;
+}
+/* An hour without music is still an hour. */
+.week-hour > [data-none] {
+  width: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.week-card:hover .week-hour:not([data-picked]) > i:not([data-none]) {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* A day of the history: its date like a leaf of a calendar, its tracks on a line of time. */
+.history-day {
+  display: grid;
+  gap: 14px;
+  padding-block: 26px;
+}
+@container (min-width: 820px) {
+  .history-day {
+    grid-template-columns: 148px minmax(0, 1fr);
+  }
+}
+.history-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  /* The line runs on to the next cover over the gap between them. */
+  margin-right: -18px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.history-time::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-right: 10px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower-body {
+    animation: none;
+  }
+}

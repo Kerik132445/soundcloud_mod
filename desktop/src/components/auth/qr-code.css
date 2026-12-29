@@ -1,0 +1,32 @@
+.qr {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.qr > svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.qr rect {
+  transition: stroke-dasharray 1s linear;
+}
+.qr > div {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 24px;
+  background: #fff;
+}
+.qr canvas {
+  display: block;
+}
+/* The place of the code while it is being made. */
+.qr-blank {
+  flex: none;
+  border-radius: 24px;
+}

@@ -1,0 +1,62 @@
+.login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding: 24px clamp(36px, 7vw, 104px);
+  overflow: hidden;
+  background: #070506;
+}
+.login-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.login-words {
+  position: relative;
+  width: min(100%, 372px);
+}
+.login h1 {
+  color: #fff;
+  font-size: clamp(44px, 3.7vw, 68px);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+}
+.login-lead {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.login-note {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.login-ways {
+  display: grid;
+  gap: 10px;
+  margin: 32px 0 24px;
+}
+.login-ways > button {
+  justify-content: center;
+  height: 52px;
+  border-radius: 16px;
+  font-size: 15.5px;
+}
+/* A low window: the words must not touch its edges. */
+@media (max-height: 560px) {
+  .login-ways {
+    margin: 22px 0 16px;
+  }
+  .login-ways > button {
+    height: 46px;
+  }
+}

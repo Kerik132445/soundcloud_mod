@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Pictures of the installers: ?part=dmg|sidebar|header. The icon of the app is a lamp in a dark room;
+     the window of the disk image is the light itself. render.py saves them; the real windows are
+     photographed by .github/workflows/installers.yml. -->
+<html>
+  <meta charset="utf-8" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      /* The colour of the installer window on Windows (hooks.nsh): the pictures melt into it. */
+      background: #0b090a;
+    }
+    body > div {
+      display: none;
+      position: absolute;
+      inset: 0;
+    }
+    .sidebar .sidebar,
+    .header .header,
+    .dmg .dmg {
+      display: block;
+    }
+    img {
+      position: absolute;
+    }
+
+    .sidebar.sidebar {
+      background:
+        linear-gradient(90deg, transparent 62%, #0b090a 99%),
+        linear-gradient(transparent 80%, #0b090a 98%),
+        linear-gradient(transparent 214px, rgb(11 9 10 / 0.72) 219px, transparent 262px),
+        radial-gradient(76px 30px at 88px 226px, rgb(255 104 30 / 0.75), transparent 100%),
+        radial-gradient(150px 118px at 88px 158px, rgb(255 92 16 / 0.62), rgb(214 58 8 / 0.24) 48%, transparent 100%),
+        radial-gradient(240px 230px at 84px 150px, rgb(150 38 10 / 0.55), transparent 100%), #0b090a;
+    }
+    .sidebar img {
+      left: 40px;
+      top: 118px;
+      width: 96px;
+    }
+    /* The polished floor. */
+    .sidebar img + img {
+      top: 217px;
+      transform: scaleY(-1);
+      filter: blur(2.4px);
+      opacity: 0.5;
+      mask: linear-gradient(transparent 34%, rgb(0 0 0 / 0.12) 56%, rgb(0 0 0 / 0.45) 78%, #000);
+    }
+
+    .header.header {
+      background:
+        linear-gradient(90deg, #0b090a 24%, transparent 62%),
+        radial-gradient(78px 60px at 141px 33px, rgb(255 92 16 / 0.5), rgb(190 48 8 / 0.18) 50%, transparent 100%), #0b090a;
+    }
+    .header img {
+      left: 125px;
+      top: 17px;
+      width: 32px;
+    }
+
+    /* Finder prints the names of the icons in black or in white, as the Mac is light or dark.
+       Both can be read on the light that falls on the floor under them (#c2571f). */
+    .dmg.dmg {
+      background:
+        radial-gradient(66px 6px at 190px 269px, rgb(40 10 2 / 0.75), transparent 100%),
+        radial-gradient(66px 6px at 546px 269px, rgb(40 10 2 / 0.75), transparent 100%),
+        linear-gradient(90deg, rgb(11 7 6 / 0.55), transparent 90px 630px, rgb(11 7 6 / 0.62)),
+        linear-gradient(#0b0706 264px, #a84818 268px, #c2571f 288px 310px, #8c3a12 334px, #4a1c09 366px, #1c0c07 404px, #0b0706 440px);
+    }
+    .dmg i {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(270px 230px at 190px 205px, rgb(255 98 20 / 0.78), rgb(190 50 8 / 0.34) 46%, transparent 100%),
+        radial-gradient(230px 200px at 546px 205px, rgb(160 62 24 / 0.5), rgb(90 30 12 / 0.24) 50%, transparent 100%);
+      mask: linear-gradient(#000 263px, transparent 267px);
+    }
+    svg {
+      position: absolute;
+      left: 351px;
+      top: 201px;
+      width: 34px;
+    }
+  </style>
+  <body>
+    <div class="sidebar"><img src="../app-icon.svg" /><img src="../app-icon.svg" /></div>
+    <div class="header"><img src="../app-icon.svg" /></div>
+    <div class="dmg">
+      <i></i>
+      <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 14h21M15.5 5.5 24 14l-8.5 8.5" />
+      </svg>
+    </div>
+    <script>
+      document.body.className = new URLSearchParams(location.search).get('part');
+    </script>
+  </body>
+</html>
