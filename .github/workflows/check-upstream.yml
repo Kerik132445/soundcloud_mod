@@ -1,0 +1,44 @@
+name: Check upstream release
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check latest release from LazerProOk1/soundcloud_mod
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_REPO: LazerProOk1/soundcloud_mod
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" | jq -r '.tag_name')
+          LATEST_URL=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" | jq -r '.html_url')
+          echo "Latest upstream release: ${LATEST_TAG}"
+
+          BASE_VERSION=$(jq -r '.version' <(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/desktop/package.json"))
+          echo "Current base version in repo: v${BASE_VERSION}"
+
+          if [ "${LATEST_TAG}" = "v${BASE_VERSION}" ]; then
+            echo "Already on latest upstream release."
+            exit 0
+          fi
+
+          TITLE="Upstream update available: ${LATEST_TAG}"
+          EXISTING=$(gh issue list --repo "${GITHUB_REPOSITORY}" --state open --search "\"${TITLE}\" in:title" --json number --jq 'length')
+          if [ "${EXISTING}" -gt 0 ]; then
+            echo "Issue already exists for ${LATEST_TAG}."
+            exit 0
+          fi
+
+          gh issue create \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${TITLE}" \
+            --body "$(printf 'Вышел новый релиз оригинального репозитория **%s**: [%s](%s).\n\nТекущая базовая версия в этом моде: `v%s`.\n\nЧтобы обновиться, не потеряв перевод текстов через Gemini API:\n1. Сравните изменения в `%s` между `v%s` и `%s`.\n2. Перенесите изменения в этот репозиторий (или сделайте rebase ветки с переводом поверх нового тега).\n3. Пересоберите релиз.\n' "${UPSTREAM_REPO}" "${LATEST_TAG}" "${LATEST_URL}" "${BASE_VERSION}" "${UPSTREAM_REPO}" "${BASE_VERSION}" "${LATEST_TAG}")"

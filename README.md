@@ -4,18 +4,36 @@
 
 <br/>
 
-[![Release](https://img.shields.io/github/v/release/LazerProOk1/soundcloud_mod?style=flat-square&color=ff5500&label=release)](https://github.com/LazerProOk1/soundcloud_mod/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/LazerProOk1/soundcloud_mod/total?style=flat-square&color=334155)](https://github.com/LazerProOk1/soundcloud_mod/releases)
+[![Release](https://img.shields.io/github/v/release/Kerik132445/soundcloud_mod?style=flat-square&color=ff5500&label=release)](https://github.com/Kerik132445/soundcloud_mod/releases/latest)
+[![Upstream](https://img.shields.io/github/v/release/LazerProOk1/soundcloud_mod?style=flat-square&color=334155&label=upstream)](https://github.com/LazerProOk1/soundcloud_mod/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-334155?style=flat-square)](LICENSE)
+
+> **Модовая версия (форк)** оригинального [LazerProOk1/soundcloud_mod](https://github.com/LazerProOk1/soundcloud_mod).
+> Главное отличие — встроенный **перевод зарубежных песен на русский через Gemini API** (бесплатный ключ из Google AI Studio).
 
 Неофициальный клиент SoundCloud для компьютера.<br/>
 Без рекламы и капчи, работает в России без VPN.
 
-[Скачать](https://github.com/LazerProOk1/soundcloud_mod/releases/latest) ·
-[Сайт](https://lazerprook1.github.io/soundcloud_mod/) ·
-[Сообщить о проблеме](https://github.com/LazerProOk1/soundcloud_mod/issues)
+[Скачать этот мод](https://github.com/Kerik132445/soundcloud_mod/releases/latest) ·
+[Оригинальный репо](https://github.com/LazerProOk1/soundcloud_mod) ·
+[Сообщить о проблеме](https://github.com/Kerik132445/soundcloud_mod/issues)
 
 </div>
+
+## Что добавлено в этом моде
+
+- **Перевод зарубежных текстов песен через Gemini API** (с автоматическим фолбэком моделей: `gemini-flash-lite-latest` → `gemini-flash-latest` → `gemini-2.5-flash-lite` → `gemini-2.5-flash`).
+- **Два режима отображения:** в синхронном тексте можно выбрать **только активную строку** или **весь текст**, в обычном тексте перевод всегда идёт под каждой строкой.
+- **Локальный кэш переводов:** каждый трек переводится один раз и сохраняется на диске; в настройках есть счётчик и кнопка очистки кэша.
+- **Гибкие настройки** (*Настройки → Тексты песен → Перевод*):
+  - показ перевода (вкл/выкл + кнопка глобуса прямо в окне текста);
+  - режим автоперевода: **Лайкнутые** / **Все** / **Вручную** (русские треки пропускаются автоматически);
+  - размер шрифта перевода (`Мельче` / `Обычный` / `Крупнее`);
+  - выбор модели Gemini;
+  - поле для бесплатного API-ключа из [Google AI Studio](https://aistudio.google.com/).
+- **Отслеживание обновлений оригинала:** workflow `.github/workflows/check-upstream.yml` раз в день проверяет новые релизы [LazerProOk1/soundcloud_mod](https://github.com/LazerProOk1/soundcloud_mod) и открывает Issue, когда выходит новая версия.
+
+---
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/home.webp" />
