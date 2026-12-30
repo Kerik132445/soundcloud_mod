@@ -3,12 +3,13 @@
  * Comments and prompts keep line counts exact so synced timings stay aligned 1-to-1.
  */
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-flash-lite-latest';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_FALLBACK_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.1-flash-lite',
   'gemini-flash-lite-latest',
   'gemini-flash-latest',
-  'gemini-2.5-flash-lite',
-  'gemini-2.5-flash',
 ] as const;
 const CACHE_STORAGE_KEY = '__sc_lyrics_tr_v1';
 const CACHE_MAX_ENTRIES = 400;

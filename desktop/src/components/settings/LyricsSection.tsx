@@ -42,9 +42,9 @@ const SIZES: LyricsSize[] = ['s', 'm', 'l'];
 const TRANSLATE_MODES: LyricsTranslateMode[] = ['liked', 'all', 'manual'];
 const TRANSLATE_SYNCED_VIEWS: LyricsTranslateSyncedView[] = ['active', 'all'];
 const TRANSLATE_MODELS = [
-  { id: 'gemini-flash-lite-latest', key: 'settings.lyricsTranslateModel_lite' },
-  { id: 'gemini-flash-latest', key: 'settings.lyricsTranslateModel_flash' },
-  { id: 'gemini-2.5-flash', key: 'settings.lyricsTranslateModel_25' },
+  { id: 'gemini-3.5-flash-lite', key: 'settings.lyricsTranslateModel_lite' },
+  { id: 'gemini-3.5-flash', key: 'settings.lyricsTranslateModel_flash' },
+  { id: 'gemini-3.1-flash-lite', key: 'settings.lyricsTranslateModel_31' },
 ] as const;
 
 export const LyricsSection = React.memo(function LyricsSection() {

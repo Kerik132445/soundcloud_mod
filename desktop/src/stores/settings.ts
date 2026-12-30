@@ -293,7 +293,7 @@ const DEFAULTS = {
   lyricsTranslateKey: '',
   lyricsTranslateSyncedView: 'active' as LyricsTranslateSyncedView,
   lyricsTranslateSize: 'm' as LyricsTranslateSize,
-  lyricsTranslateModel: 'gemini-flash-lite-latest',
+  lyricsTranslateModel: 'gemini-3.5-flash-lite',
   lightStrength: 100,
   livingDim: 0,
   miniOnTop: true,
@@ -472,6 +472,12 @@ export const useSettingsStore = create<SettingsState>()(
           // v27: "economy" was the default and changed nothing. Now it really takes the small
           // copies, so everybody starts from what they have been hearing.
           highQualityStreaming: version < 27 ? true : (prev.highQualityStreaming ?? true),
+          // Replace retired Gemini 2.5 Flash selection with 3.5 Flash-Lite.
+          lyricsTranslateModel:
+            prev.lyricsTranslateModel === 'gemini-2.5-flash' ||
+            prev.lyricsTranslateModel === 'gemini-2.5-flash-lite'
+              ? DEFAULTS.lyricsTranslateModel
+              : (prev.lyricsTranslateModel ?? DEFAULTS.lyricsTranslateModel),
           // v21 → v22: limits outside the presets (old 8 GB) → nearest preset.
           audioCacheLimitMB: nearestCacheLimitMB(
             prev.audioCacheLimitMB ?? DEFAULTS.audioCacheLimitMB,
